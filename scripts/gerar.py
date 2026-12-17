@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-DIAS_SEMANA = {"seg-sex": "MO,TU,WE,TH,FR"}
+DIAS_SEMANA = {"seg-sex": "MO,TU,WE,TH,FR", "seg-sab": "MO,TU,WE,TH,FR,SA"}
 
 
 def esc(texto):
@@ -42,8 +42,9 @@ def data_br(iso):
 
 def primeiro_dia(inicio, regra):
     d = inicio
-    if regra == "seg-sex":
-        while d.weekday() > 4:
+    limite = {"seg-sex": 4, "seg-sab": 5}.get(regra)
+    if limite is not None:
+        while d.weekday() > limite:
             d += dt.timedelta(days=1)
     return d
 
@@ -74,7 +75,23 @@ def gerar_ics(rot):
             f"DESCRIPTION:{esc(resumo)}", "END:VALARM", "END:VEVENT",
         ])
 
+    BYDAY = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"]
     for h in rot["horarios"]:
+        if h["id"] == "treino" and rot.get("treinos"):
+            # um evento por ficha, nos dias da semana dela
+            for fid, f in rot["fichas"].items():
+                dias = sorted(int(k) for k, v in rot["treinos"].items() if v == fid)
+                dia = inicio
+                while dia.isoweekday() not in dias:
+                    dia += dt.timedelta(days=1)
+                ex = [e["n"] + (f" ({e['o']})" if e.get("o") else "")
+                      for b in f["blocos"] for e in b["ex"]]
+                desc = (f"{f['metodo']}\n" + (f"Aquecimento: {f['aquecimento']}\n" if f.get("aquecimento") else "")
+                        + "\n".join("• " + e for e in ex) + f"\n{f['cardio']}")
+                regra = "FREQ=WEEKLY;BYDAY=" + ",".join(BYDAY[i - 1] for i in dias)
+                evento(f"treino-{fid}", dia, h["hora"], f"Treino: {f['nome']}", desc,
+                       regra, h.get("duracao", 15))
+            continue
         itens = [rot["itens"][i] for i in h["itens"]]
         linhas = []
         for it in itens:

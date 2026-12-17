@@ -141,7 +141,9 @@ th{font-size:13px;color:var(--mut)}
   <div class="semana" id="semana"></div>
  </section>
  <section id="t-treino" hidden>
-  <h2>Cargas do treino</h2>
+  <div class="chips" id="fchips"></div>
+  <div id="ficha"></div>
+  <h2 style="margin-top:28px">Outro exercício</h2>
   <div class="card">
    <form id="fCarga">
     <label class="f" style="grid-column:1/-1">Exercício<input id="exercicio" list="exs" required autocomplete="off" placeholder="Ex.: agachamento livre"></label>
@@ -152,7 +154,7 @@ th{font-size:13px;color:var(--mut)}
     <button class="btn p">Registrar</button>
    </form>
   </div>
-  <p class="nota">Quando você mandar sua ficha de treino, os exercícios entram aqui já cadastrados.</p>
+  <h2 style="margin-top:28px">Histórico de cargas</h2>
   <div id="cargas"></div>
  </section>
  <section id="t-peso" hidden>
@@ -224,10 +226,12 @@ function horariosDo(d){
   const dt=parse(d),w=dt.getDay();
   return R.horarios.filter(h=>{
     if(h.dias==='seg-sex')return w>=1&&w<=5;
+    if(h.dias==='seg-sab')return w>=1&&w<=6;
     if(h.dias==='quinzenal'){const a=parse(h.ancora);const df=Math.round((dt-a)/864e5);return df>=0&&df%14===0}
     return true;
   }).map(h=>({...h,itens:h.itens.filter(i=>!R.itens[i].fim||d<=R.itens[i].fim)})).filter(h=>h.itens.length);
 }
+const fichaDo=d=>{const f=R.treinos&&R.treinos[parse(d).getDay()];return f?R.fichas[f]:null};
 const agoraHM=()=>{const n=new Date();return pad(n.getHours())+':'+pad(n.getMinutes())};
 
 /* ---------- Hoje ---------- */
@@ -247,7 +251,7 @@ function renderHoje(){
   $('lista').innerHTML=hs.map(h=>{
     const done=h.itens.every(i=>dd.c[i]),late=!done&&(eHoje?h.hora<agora:sel<hoje());
     return `<div class="slot${done?' done':''}${late?' late':''}"><div class="hora">${h.hora}</div><div>${h.itens.length>1?`<h3>${esc(h.titulo)}${late?'<span class="tag">pendente</span>':''}</h3>`:''}${
-      h.itens.map(i=>{const it=R.itens[i];return `<label class="item"><input type="checkbox" data-i="${i}"${dd.c[i]?' checked':''}><span><b>${esc(it.t)}${late&&h.itens.length===1?'<span class="tag">pendente</span>':''}</b><small>${esc(it.d)}${it.fim?' · até '+br(it.fim):''}</small></span></label>${it.ref?`<button class="link" data-ref="${it.ref}">Ver opções do cardápio</button>`:''}`}).join('')
+      h.itens.map(i=>{const it=R.itens[i],fx=i==='treino'&&fichaDo(sel);return `<label class="item"><input type="checkbox" data-i="${i}"${dd.c[i]?' checked':''}><span><b>${esc(fx?'Treino: '+fx.nome:it.t)}${late&&h.itens.length===1?'<span class="tag">pendente</span>':''}</b><small>${esc(it.d)}${it.fim?' · até '+br(it.fim):''}</small></span></label>${it.ref?`<button class="link" data-ref="${it.ref}">${it.ref==='treino'?'Ver exercícios':'Ver opções do cardápio'}</button>`:''}`}).join('')
     }</div></div>`}).join('');
   const ml=dd.agua||0,meta=R.config.meta_agua_ml;
   $('aguaL').textContent=num(ml/1000,2).replace(/^0$/,'0')+' L';
@@ -263,7 +267,7 @@ $('lista').addEventListener('change',e=>{
   gravaDia(sel);renderHoje();
 });
 $('lista').addEventListener('click',e=>{
-  const r=e.target.closest('[data-ref]');if(r){abrir('cardapio');setTimeout(()=>$('m-'+r.dataset.ref)?.scrollIntoView({behavior:'smooth'}),30);return}
+  const r=e.target.closest('[data-ref]');if(r&&r.dataset.ref==='treino'){fichaSel=null;abrir('treino');return}if(r){abrir('cardapio');setTimeout(()=>$('m-'+r.dataset.ref)?.scrollIntoView({behavior:'smooth'}),30);return}
   if(e.target.tagName==='SMALL'){e.preventDefault();e.target.classList.toggle('open')}
 });
 let tAgua;
@@ -290,6 +294,27 @@ $('fCarga').addEventListener('submit',e=>{
   grava('/perfil/cargas/'+id,S.cargas[id]);$('carga').value='';renderCargas();
 });
 $('cargas').addEventListener('click',e=>{const id=e.target.dataset.del;if(!id)return;delete S.cargas[id];grava('/perfil/cargas/'+id,null);renderCargas()});
+
+let fichaSel=null;
+function ultima(n){let u=null;for(const c of Object.values(S.cargas))if(c.ex===n&&(!u||c.d>u.d||(c.d===u.d&&c.t>u.t)))u=c;return u}
+function renderFicha(){
+  const ids=Object.keys(R.fichas||{});if(!ids.length)return;
+  const hojeF=R.treinos[parse(sel).getDay()],fid=fichaSel||hojeF||ids[0],f=R.fichas[fid];
+  $('fchips').innerHTML=ids.map(k=>`<button data-f="${k}" style="${k===fid?'border-color:var(--brand);color:var(--ink)':''}">${esc(R.fichas[k].nome)}${k===hojeF?' · hoje':''}</button>`).join('');
+  let n=0;
+  $('ficha').innerHTML=`<h2>${esc(f.nome)}</h2><p class="sub nota" style="margin-top:-8px">${esc(f.dias)} · 9:30</p><div class="card"><p style="margin:0">${esc(f.metodo)}</p>${f.aquecimento?`<p style="margin:8px 0 0"><b>Aquecimento:</b> ${esc(f.aquecimento)}</p>`:''}<p class="nota" style="margin:8px 0 0">Registre a carga da série mais pesada.</p></div>`
+   +f.blocos.map(b=>(b.n?`<h3 style="margin:18px 0 4px">${esc(b.n)}</h3>`:'')+b.ex.map(e=>{const u=ultima(e.n),i=n++;
+     return `<div class="ex"><div class="ex-top"><span><b>${esc(e.n)}</b>${e.o?`<br><span class="nota">${esc(e.o)}</span>`:''}</span><span class="nota">${u?`Última: <b style="color:var(--ink)">${num(u.kg)} kg</b> em ${br(u.d)}`:'Sem registro'}</span></div><div class="row" style="margin-top:8px"><label class="f" style="flex:1"><span class="nota" style="font-weight:600">Carga (kg)</span><input id="k-${fid}-${i}" type="number" step="0.5" min="0" inputmode="decimal" style="min-height:44px;font-size:16px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%"></label><button class="btn" style="align-self:end" data-salva="${i}" data-n="${esc(e.n)}">Salvar</button></div></div>`}).join('')).join('')
+   +`<p style="margin-top:16px;font-weight:600">${esc(f.cardio)}</p>`;
+  $('ficha').dataset.fid=fid;
+}
+$('fchips').addEventListener('click',e=>{const k=e.target.closest('[data-f]')?.dataset.f;if(k){fichaSel=k;renderFicha()}});
+$('ficha').addEventListener('click',e=>{
+  const b=e.target.closest('[data-salva]');if(!b)return;const fid=$('ficha').dataset.fid,inp=$('k-'+fid+'-'+b.dataset.salva),kg=parseFloat(inp.value);
+  if(isNaN(kg)){inp.focus();return}
+  const id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  S.cargas[id]={ex:b.dataset.n,kg,s:R.fichas[fid].series,d:sel,t:Date.now()};grava('/perfil/cargas/'+id,S.cargas[id]);inp.value='';renderCargas();renderFicha();
+});
 
 /* ---------- Peso ---------- */
 function renderPeso(){
@@ -334,7 +359,7 @@ $('chips').addEventListener('click',e=>{const g=e.target.dataset.go;if(g)$(g)?.s
 
 /* ---------- Lembretes ---------- */
 function renderLembretes(){
-  const dias={'todos':'Todos','seg-sex':'Seg–sex','quinzenal':'Quarta, a cada 15 dias (desde '+br('2026-12-23')+')'};
+  const dias={'todos':'Todos','seg-sex':'Seg–sex','seg-sab':'Seg–sáb','quinzenal':'Quarta, a cada 15 dias (desde '+br('2026-12-23')+')'};
   const linhas=R.horarios.map(h=>{const fins=h.itens.map(i=>R.itens[i].fim);const ate=fins.every(Boolean)?br(fins.sort().at(-1))+'/'+fins[0].slice(2,4):(fins.some(Boolean)?'Fórmulas até '+br(fins.find(Boolean)):'Contínuo');
     return {hora:h.hora,t:h.aviso,dias:h.dias==='quinzenal'?'Qua, 15/15 dias':dias[h.dias],ate}});
   R.agua.forEach((a,i)=>linhas.push({hora:a,t:`Beber água (${i+1}/${R.agua.length})`,dias:'Todos',ate:'Contínuo'}));
@@ -350,10 +375,10 @@ $('baixar').onclick=async()=>{
 };
 
 /* ---------- abas ---------- */
-const rend={hoje:renderHoje,treino:renderCargas,peso:renderPeso,cardapio:()=>{},lembretes:()=>{}};
+const rend={hoje:renderHoje,treino:()=>{renderFicha();renderCargas()},peso:renderPeso,cardapio:()=>{},lembretes:()=>{}};
 function abrir(t){aba=t;document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='t-'+t);rend[t]();window.scrollTo({top:document.querySelector('.tabs').offsetTop})}
 document.querySelector('.tabs').addEventListener('click',e=>{const t=e.target.dataset?.t;if(t)abrir(t)});
-const renderTudo=()=>{renderHoje();renderCargas();renderPeso()};
+const renderTudo=()=>{renderHoje();renderCargas();renderPeso();if(aba==='treino'&&![...document.querySelectorAll('#ficha input')].some(x=>x.value||x===document.activeElement))renderFicha()};
 
 $('cdata').value=$('pdata').value=hoje();
 renderCardapio();renderLembretes();renderTudo();
