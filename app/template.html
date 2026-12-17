@@ -7,13 +7,13 @@
 <meta name="claude:search" content="App pessoal de rotina de saúde para celular: início em cartões com água, treino do dia com meta semanal, aba de treino com meta semanal, próximo treino e relatório de progresso, refeições para registrar o que comeu (também por foto do prato) e checklist de remédios e suplementos. Tem treino guiado série por série com repetições, carga, cronômetro do treino e do descanso e histórico de treinos, evolução do peso até a meta, cardápio com lista de substituição e lembretes para o calendário. Parecido com um app de dieta, treino e hábitos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6f2ed,#111215);--card:light-dark(#fff,#1c1e22);--soft:light-dark(#f1ebe4,#26282d);--ink:light-dark(#17181c,#f2f1ee);--mut:light-dark(#5b5e66,#a6a9b0);--line:light-dark(#ebe4dc,#2e3036);--brand:light-dark(#ff5a36,#f0532f);--on:#1b0f0a;--ok:light-dark(#0b7a6b,#3cc8b1);--late:light-dark(#b93a0b,#ff8f6b);--agua:light-dark(#1f6fc9,#5aa6f5);--sh:light-dark(0 1px 2px rgb(60 40 20/.06),0 0 0 transparent)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{background:var(--bg)}
-body{margin:0;color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3{line-height:1.08;margin:0}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -24,7 +24,7 @@ button{cursor:pointer}
 .top{display:flex;align-items:center;gap:10px}
 .top>div{flex:1;text-align:center}
 .top p{margin:0 0 2px;font-weight:500}
-h1{font-size:clamp(32px,8vw,46px);font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(26px,7vw,34px);font-weight:700;letter-spacing:-.01em}
 .nav{width:44px;height:44px;border-radius:50%;border:2px solid currentColor;background:none;font-size:22px;line-height:1;color:var(--on)}
 .nav:disabled{opacity:.3}
 .prog{margin-top:16px;display:grid;gap:6px}
@@ -34,7 +34,7 @@ h1{font-size:clamp(32px,8vw,46px);font-weight:800;letter-spacing:-.02em}
 #proximo{margin-top:4px;font-weight:500}
 main{padding-block:18px calc(110px + env(safe-area-inset-bottom))}
 section[hidden]{display:none}
-h2{font-size:24px;margin:26px 0 12px}
+h2{font-size:21px;font-weight:600;margin:26px 0 12px}
 .sec{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:26px 0 12px}
 .sec h2{margin:0}
 .lk{border:0;background:none;color:var(--ok);font-weight:600;padding:8px 0;min-height:40px}
@@ -42,8 +42,8 @@ h2{font-size:24px;margin:26px 0 12px}
 .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
 .duo .card{margin:0;display:grid;gap:12px;align-content:start}
 .ch{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.ch h3{font-size:18px;display:flex;align-items:center;gap:8px}
-.big{font-size:40px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.ch h3{font-size:17px;font-weight:600;display:flex;align-items:center;gap:8px}
+.big{font-size:34px;font-weight:600;line-height:1;letter-spacing:-.02em}
 .big small{font-size:18px;font-weight:600;color:var(--mut);margin-left:4px;letter-spacing:0}
 .nota{font-size:14px;color:var(--mut)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -59,11 +59,11 @@ h2{font-size:24px;margin:26px 0 12px}
 .segs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
 .segs i{height:8px;border-radius:5px;background:var(--soft)}
 .segs i.f{background:var(--ok)}.segs i.h{outline:2px solid var(--ok);outline-offset:1px}
-.trn{font-size:20px;font-weight:700;line-height:1.2}
+.trn{font-size:18px;font-weight:600;line-height:1.2}
 .feito{color:var(--ok);font-weight:700;display:flex;align-items:center;gap:6px}
 .mc{width:100%;display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:14px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;margin-bottom:10px;box-shadow:var(--sh)}
 .mi{width:52px;height:52px;border-radius:50%;display:grid;place-content:center;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}
-.mc b{display:block;font-size:18px;line-height:1.2}
+.mc b{display:block;font-size:17px;font-weight:600;line-height:1.2}
 .mc span.s{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--mut);font-size:15px}
 .mc .h{font-size:14px;color:var(--mut);font-weight:500;margin-left:6px}
 .mais{width:44px;height:44px;border-radius:50%;display:grid;place-content:center;background:var(--soft);color:var(--ink)}
@@ -86,7 +86,7 @@ h2{font-size:24px;margin:26px 0 12px}
 .item small.open{display:block}
 .evo-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
 .evo-top p{margin:0}
-.perdeu{font-size:52px;font-weight:800;line-height:1;color:var(--ok);letter-spacing:-.03em}
+.perdeu{font-size:44px;font-weight:700;line-height:1;color:var(--ok);letter-spacing:-.03em}
 .perdeu small{font-size:22px;margin-left:4px}
 .streak{display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--brand) 14%,transparent);color:var(--late);font-weight:700;border-radius:999px;padding:6px 14px}
 .trilho{position:relative;height:14px;border-radius:9px;background:var(--soft);margin:52px 24px 0 0}
@@ -132,7 +132,7 @@ svg{display:block;overflow:visible}
 .chips button{flex:none;min-height:40px;padding:6px 14px;border-radius:20px;border:2px solid var(--line);background:var(--card);font-weight:600}
 .chips button[aria-pressed=true]{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 12%,var(--card))}
 .ref{scroll-margin-top:20px;padding-top:10px}
-.ref h3{font-size:22px;margin-bottom:4px}
+.ref h3{font-size:20px;font-weight:600;margin-bottom:4px}
 .ref .sub{color:var(--mut);margin:0 0 12px}
 .extra{display:inline-block;background:var(--brand);color:var(--on);font-weight:600;border-radius:8px;padding:2px 10px;margin-bottom:10px}
 .grp{padding:10px 0;border-top:1px solid var(--line)}
@@ -172,7 +172,7 @@ dialog::backdrop{background:rgb(10 8 6/.5)}
 .sheet{width:100%;max-width:640px;max-height:92dvh;margin:auto auto 0;border-radius:26px 26px 0 0}
 .sheet .sh{display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-height:92dvh}
 .shh{display:flex;align-items:center;gap:10px;padding:16px 16px 8px}
-.shh h2{flex:1;margin:0;font-size:22px}
+.shh h2{flex:1;margin:0;font-size:20px;font-weight:600}
 .shb{overflow-y:auto;padding:4px 16px 16px;overscroll-behavior:contain}
 .shf{display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card)}
 .prev{width:100%;max-height:260px;object-fit:cover;border-radius:18px;display:block;margin:6px 0 12px}
@@ -184,14 +184,31 @@ dialog::backdrop{background:rgb(10 8 6/.5)}
 .gbar{height:6px;border-radius:4px;background:var(--soft);margin:10px 0 14px;overflow:hidden}
 .gbar i{display:block;height:100%;background:var(--brand)}
 .gimg{width:min(100%,280px,28dvh);aspect-ratio:1;object-fit:cover;border-radius:22px;background:#f7f4f0;display:block;margin:0 auto 14px}
-.gname{font-size:28px;font-weight:800;letter-spacing:-.01em}
+.gname{font-size:24px;font-weight:600;letter-spacing:-.01em}
 .sets{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 .sets span{min-width:64px;text-align:center;border-radius:14px;border:2px solid var(--line);padding:6px 10px;font-weight:600}
 .sets span.f{background:var(--ok);border-color:var(--ok);color:#fff}
 .sets span.a{border-color:var(--brand)}
-.relogio{font-size:clamp(72px,24vw,120px);font-weight:800;text-align:center;line-height:1;letter-spacing:-.03em;margin:20px 0 8px;font-variant-numeric:tabular-nums}
+.relogio{font-size:clamp(68px,22vw,110px);font-weight:600;text-align:center;line-height:1;letter-spacing:-.03em;margin:20px 0 8px;font-variant-numeric:tabular-nums}
 .gb{display:grid;gap:10px}
-.meta6{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.ckm{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px 6px 8px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:600;margin:2px 0 8px}
+.ckm i{width:28px;height:28px;border-radius:50%;border:2.5px solid var(--mut);display:grid;place-content:center}
+.ckm[aria-pressed=true]{border-color:var(--ok);color:var(--ok)}
+.ckm[aria-pressed=true] i{background:var(--ok);border-color:var(--ok);color:#fff}
+.ckm .ic{width:16px;height:16px;stroke-width:3}
+.cst{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.cst b{font-size:17px}
+.ad{display:grid;gap:6px;padding:10px 0;border-top:1px solid var(--line)}
+.ad:first-of-type{border-top:0}
+.ad .t{display:flex;justify-content:space-between;gap:10px}
+.ad .t span{font-weight:500}.ad .t b{font-variant-numeric:tabular-nums}
+.dots{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;max-width:330px;align-items:center}
+.dots i{display:block;width:100%;height:auto;aspect-ratio:1/1;border-radius:50%;background:var(--soft)}
+.dots i.f{background:var(--ok)}
+.dots i.n{background:none;border:2px solid color-mix(in srgb,var(--late) 70%,transparent)}
+.dots i.x{background:radial-gradient(circle,var(--soft) 32%,transparent 36%)}
+.adg{font-size:14px;color:var(--mut);font-weight:600;margin:14px 0 0}
+.meta6{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
 .tc{display:grid;gap:12px}
 .desc{margin:0;color:var(--mut)}
 .lst{margin-top:4px}
@@ -199,7 +216,7 @@ dialog::backdrop{background:rgb(10 8 6/.5)}
 .exr{width:100%;display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;background:none;border:0;padding:12px 0}
 .av{width:60px;height:60px;border-radius:50%;object-fit:cover;background:#f7f4f0;display:grid;place-content:center}
 .av.ico{background:var(--soft);color:var(--ink)}
-.exr b{display:block;font-weight:600;font-size:17px;line-height:1.25}
+.exr b{display:block;font-weight:500;font-size:17px;line-height:1.25}
 .exr small{color:var(--mut);font-size:15px}
 .ult{font-weight:700;color:var(--ok);white-space:nowrap}
 .exd{display:grid;gap:8px;padding:0 0 14px 74px}
@@ -253,7 +270,7 @@ dialog::backdrop{background:rgb(10 8 6/.5)}
   <div class="card" id="evo"></div>
   <h2>Últimos 7 dias</h2>
   <div class="card"><div class="semana" id="semana"></div></div>
-  <button class="card avisos" data-ir="lembretes"><svg class="ic" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg><span>Lembretes no iPhone<small>Baixe os avisos para o app Calendário</small></span><svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  <button class="card avisos" data-ir="lembretes"><svg class="ic" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg><span>Avisos, ícone e atalho no iPhone<small>Lembretes no Calendário, ícone na tela de início e teste do atalho de descanso</small></span><svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
  </section>
  <section id="t-treino" hidden>
   <h2 style="margin-top:6px">Treino</h2>
@@ -280,6 +297,8 @@ dialog::backdrop{background:rgb(10 8 6/.5)}
  <section id="t-peso" hidden>
   <h2 style="margin-top:6px">Minha evolução</h2>
   <div class="card" id="evo2"></div>
+  <h2>Constância nos últimos 14 dias</h2>
+  <div class="card" id="adesao"></div>
   <div class="card">
    <form id="fPeso">
     <label class="f">Peso de hoje (kg)<input id="peso" type="number" step="0.1" min="20" max="300" inputmode="decimal" required></label>
@@ -292,11 +311,23 @@ dialog::backdrop{background:rgb(10 8 6/.5)}
  </section>
  <section id="t-cardapio" hidden>
   <h2 style="margin-top:6px">Cardápio</h2>
+  <div class="card cst"><span><span class="nota" id="cDia"></span><br><b id="cFeitas"></b></span><span class="nota">Toque no que comeu. Fica salvo no dia.</span></div>
   <div class="chips" id="chips"></div>
   <div id="cardapio"></div>
  </section>
  <section id="t-lembretes" hidden>
-  <h2 style="margin-top:6px">Lembretes no iPhone</h2>
+  <h2 style="margin-top:6px">Ícone na tela de início</h2>
+  <div class="card">
+   <p style="margin-top:0">Para abrir o app direto, sem passar pela conversa:</p>
+   <ol class="steps">
+    <li><span>Abra este link no <b>Safari</b>: claude.ai/artifact/GUhamkHAi2redE54VTRD1Z</span></li>
+    <li><span>Se pedir, entre na sua conta Claude.</span></li>
+    <li><span>Toque em <b>Compartilhar</b> (o quadrado com a seta; se não aparecer, toque em <b>•••</b> antes).</span></li>
+    <li><span>Toque em <b>Adicionar à Tela de Início</b>. Se aparecer <b>Abrir como app da Web</b>, deixe ligado. Toque em <b>Adicionar</b>.</span></li>
+    <li><span>Abra pelo ícone <b>Minha rotina</b> e entre na conta Claude mais uma vez: o ícone guarda o login separado do Safari.</span></li>
+   </ol>
+  </div>
+  <h2>Lembretes no iPhone</h2>
   <div class="card">
    <p style="margin-top:0">Os lembretes entram no app Calendário do iPhone e aparecem como notificação na hora certa, mesmo com este app fechado.</p>
    <button class="btn p" id="baixar">Baixar lembretes (.ics)</button>
@@ -318,6 +349,8 @@ dialog::backdrop{background:rgb(10 8 6/.5)}
     <li><span>Toque no nome no alto e renomeie para <b>Descanso treino</b>, exatamente assim. Toque em <b>OK</b>.</span></li>
     <li><span>No treino guiado, na tela de descanso, ligue <b>Aviso na tela bloqueada</b>. Na primeira vez o iPhone pergunta se pode abrir o Atalhos: toque em <b>Abrir</b>. Depois, volte para cá pelo canto superior esquerdo.</span></li>
    </ol>
+   <button class="btn p" id="testaAtalho">Testar o atalho (10 segundos)</button>
+   <p class="nota" id="testaMsg" style="margin:8px 0 12px">Depois de criar o atalho, toque aqui. O Atalhos deve abrir e o temporizador de 10 segundos aparece na tela bloqueada.</p>
    <p class="nota" style="margin:0">Se a duração não vier certa, troque “Entrada do atalho” por um número fixo, como 60 segundos. O som do alarme é escolhido no app Relógio, em Temporizador.</p>
   </div>
   <h2>Todos os lembretes</h2>
@@ -441,6 +474,7 @@ function renderHoje(){
   $('aguaBar').style.width=Math.min(100,ml/meta*100)+'%';
   renderTreinoCards();
   renderEvo($('evo'));
+  if($('cDia'))atualizaCardapio();
   const sem=[];for(let k=6;k>=0;k--){const d=somaDias(hoje(),-k);sem.push({d,p:pctDia(d),l:parse(d).toLocaleDateString('pt-BR',{weekday:'short'}).slice(0,3)})}
   $('semana').innerHTML=sem.map(s=>`<div class="${s.d===sel?'hj':''}" title="${Math.round(s.p*100)}%"><small>${Math.round(s.p*100)}%</small><span style="height:${Math.max(3,s.p*80)}px"></span>${s.l}</div>`).join('');
 }
@@ -775,9 +809,23 @@ dlg.addEventListener('click',e=>{
 });
 $('camBtn').onclick=()=>{if(sel!==hoje()){sel=hoje()}abrirFoto()};
 
+/* ---------- Constância ---------- */
+function renderAdesao(){
+  const usados=Object.keys(S.dias).filter(d=>Object.keys(S.dias[d].c||{}).length||S.dias[d].agua).sort(),ini=usados[0]||hoje();
+  const dias=Array.from({length:14},(_,k)=>somaDias(hoje(),k-13)),meta=R.config.meta_agua_ml;
+  const linha=(nome,fn)=>{let f=0,t=0;const ds=dias.map(d=>{if(d<ini)return'<i class="x"></i>';const v=fn(d);if(v===null)return'<i class="x"></i>';t++;if(v){f++;return'<i class="f"></i>'}return d===hoje()?'<i></i>':'<i class="n"></i>'}).join('');
+    return `<div class="ad"><div class="t"><span>${esc(nome)}</span><b>${t?Math.round(f/t*100)+'%':'—'}</b></div><div class="dots" aria-label="${esc(nome)}: ${f} de ${t} dias">${ds}</div></div>`};
+  const prog=i=>d=>horariosDo(d).some(h=>h.itens.includes(i))?!!dia(d).c[i]:null;
+  const meds=Object.keys(R.itens).filter(i=>!ehRef(i)&&i!=='treino'&&i!=='telas');
+  $('adesao').innerHTML=`<p class="adg" style="margin-top:0">Remédios e suplementos</p>${meds.map(i=>linha(R.itens[i].t.split(' (')[0],prog(i))).join('')}
+   <p class="adg">Refeições</p>${REFS.map(k=>linha(refeicao(k).nome.split(' /')[0],prog(k))).join('')}
+   <p class="adg">Treino, água e sono</p>${linha('Treino',prog('treino'))}${linha('Água (meta de '+num(meta/1000)+' L)',d=>(dia(d).agua||0)>=meta)}${linha('Desligar telas',prog('telas'))}
+   <p class="nota" style="margin:12px 0 0">Verde: feito. Contorno vermelho: era dia e não foi marcado. Ponto pequeno: não era dia ou antes de começar a usar o app. Hoje fica vazio até você marcar.</p>`;
+}
+
 /* ---------- Peso ---------- */
 function renderPeso(){
-  renderEvo($('evo2'));
+  renderEvo($('evo2'));renderAdesao();
   const l=pesosOrd();
   $('pesos').innerHTML=l.length?`<div class="card tw" style="padding-block:6px"><table><thead><tr><th>Data</th><th>Peso</th><th>Variação</th><th></th></tr></thead><tbody>${l.slice().reverse().map((p,i,a)=>{const v=a[i+1]?p.kg-a[i+1].kg:0;return `<tr><td>${br(p.d)}/${p.d.slice(2,4)}</td><td><b>${num(p.kg)} kg</b></td><td class="${v<0?'up':v>0?'down':''}">${v?(v>0?'+':'')+num(v)+' kg':'—'}</td><td><button class="x" data-del="${p.d}" aria-label="Apagar">×</button></td></tr>`}).join('')}</tbody></table></div>`:'<p class="vazio">Nenhum peso registrado ainda. Registre o primeiro acima.</p>';
   desenha();
@@ -795,21 +843,40 @@ $('fPeso').addEventListener('submit',e=>{e.preventDefault();const kg=parseFloat(
 $('pesos').addEventListener('click',e=>{const d=e.target.closest('[data-del]')?.dataset.del;if(!d)return;delete S.peso[d];grava('/perfil/peso/p'+d,null);renderPeso();renderHoje()});
 
 /* ---------- Cardápio ---------- */
-const grupos=gs=>gs.map(g=>`<div class="grp"><p>${esc(g.g)}<em>${esc(g.q)}</em></p><div class="ops">${g.o.map(o=>`<span>${esc(o)}</span>`).join('')}</div></div>`).join('');
+const grupos=(gs,k,op)=>gs.map(g=>`<div class="grp"><p>${esc(g.g)}<em>${esc(g.q)}</em></p><div class="ops">${g.o.map(o=>`<button data-co="${k}" data-op="${op??''}" data-v="${esc(o)}" aria-pressed="false">${esc(o)}</button>`).join('')}</div></div>`).join('');
+const sugB=(l,k)=>l&&l.length?grupos([{g:'Sugestões',q:'',o:l}],k):'';
 const receitas=rs=>(rs||[]).map(k=>`<details><summary>Receita: ${esc(R.receitas[k].nome)}</summary><p>${esc(R.receitas[k].modo)}</p></details>`).join('');
 const sug=s=>s&&s.length?`<p style="margin:0;font-weight:600">Sugestões</p><ul>${s.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
 function renderCardapio(){
   const M=R.refeicoes,ordem=['shot','cafe','almoco','lanche','jantar'];
   $('chips').innerHTML=ordem.map(k=>`<button data-go="m-${k}">${esc(M[k].nome.split(' /')[0])} ${M[k].hora}</button>`).join('')+'<button data-go="m-subs">Substituições</button><button data-go="m-ori">Orientações</button>';
   $('cardapio').innerHTML=ordem.map(k=>{const m=refeicao(k);
-    let corpo=sug(m.sugestoes)+grupos(m.grupos||[])+receitas(m.receitas);
-    if(m.opcoes)corpo=(m.obs?`<p class="nota">${esc(m.obs)}</p>`:'')+m.opcoes.map(o=>`<details${o===m.opcoes[0]?' open':''}><summary>${esc(o.nome)}</summary>${sug(o.sugestoes)}${grupos(o.grupos)}${receitas(o.receitas)}</details>`).join('');
-    return `<div class="card ref" id="m-${k}"><h3>${esc(m.nome)}</h3><p class="sub">${m.hora}${M[k].igual?' · mesmas opções do almoço':''}</p>${m.extra?`<span class="extra">${esc(m.extra)}</span>`:''}${corpo}</div>`}).join('')
+    let corpo=(m.grupos&&m.grupos.length?sug(m.sugestoes)+grupos(m.grupos,k):sugB(m.sugestoes,k))+receitas(m.receitas);
+    if(m.opcoes)corpo=(m.obs?`<p class="nota">${esc(m.obs)}</p>`:'')+m.opcoes.map((o,n)=>`<details${n===0?' open':''}><summary>${esc(o.nome)}</summary>${sug(o.sugestoes)}${grupos(o.grupos,k,n)}${receitas(o.receitas)}</details>`).join('');
+    return `<div class="card ref" id="m-${k}"><h3>${esc(m.nome)}</h3><p class="sub">${m.hora}${M[k].igual?' · mesmas opções do almoço':''}</p><button class="ckm" data-cm="${k}" aria-pressed="false"><i>${svg(IC.check)}</i><span>Marcar como feita</span></button><br>${m.extra?`<span class="extra">${esc(m.extra)}</span>`:''}${corpo}</div>`}).join('')
    +`<div class="card ref" id="m-subs"><h3>Lista de substituição</h3><p class="sub">Troque por um item do mesmo grupo, na quantidade indicada.</p><label class="f" style="margin-bottom:12px">Buscar alimento<input id="busca" type="search" autocomplete="off" placeholder="Ex.: tilápia"></label><div class="subs" id="subs"></div></div>`
    +`<div class="card ref" id="m-ori"><h3>Orientações gerais</h3><ul>${R.orientacoes.map(o=>`<li>${esc(o)}</li>`).join('')}</ul></div>`;
   renderSubs('');
   $('busca').addEventListener('input',e=>renderSubs(e.target.value));
+  atualizaCardapio();
 }
+const REFS=['shot','cafe','almoco','lanche','jantar'];
+function atualizaCardapio(){
+  const dd=dia(sel),r=dd.r||{};
+  document.querySelectorAll('[data-cm]').forEach(b=>{const on=!!dd.c[b.dataset.cm];b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'Feita':'Marcar como feita'});
+  document.querySelectorAll('[data-co]').forEach(b=>{const x=r[b.dataset.co];b.setAttribute('aria-pressed',!!(x&&x.s&&x.s.includes(b.dataset.v)))});
+  const dTxt=parse(sel).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'numeric'});
+  $('cDia').textContent=dTxt[0].toUpperCase()+dTxt.slice(1)+(sel===hoje()?' · hoje':'');
+  const n=REFS.filter(k=>dd.c[k]).length;$('cFeitas').textContent=`${n} de ${REFS.length} refeições feitas`;
+}
+$('cardapio').addEventListener('click',e=>{
+  const m=e.target.closest('[data-cm]');
+  if(m){const k=m.dataset.cm;muda(sel,n=>{if(n.c[k])delete n.c[k];else n.c[k]=Date.now()});gravaDia(sel);renderHoje();return}
+  const o=e.target.closest('[data-co]');if(!o)return;
+  const k=o.dataset.co,v=o.dataset.v,op=o.dataset.op;
+  muda(sel,n=>{const x={...(n.r[k]||{})},l=new Set(x.s||[]);l.has(v)?l.delete(v):l.add(v);x.s=[...l];if(op!=='')x.op=+op;x.t=Date.now();n.r[k]=x;if(x.s.length&&!n.c[k])n.c[k]=Date.now()});
+  gravaDia(sel);renderHoje();
+});
 function renderSubs(q){
   const n=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),qq=n(q.trim());
   $('subs').innerHTML=R.substituicao.map(g=>{const it=qq?g.i.filter(x=>n(x).includes(qq)):g.i;if(!it.length)return'';
@@ -827,6 +894,7 @@ function renderLembretes(){
   $('tabLemb').innerHTML=linhas.map(l=>`<tr><td><b>${l.hora}</b></td><td>${esc(l.t)}</td><td>${esc(l.dias)}</td><td>${esc(l.ate)}</td></tr>`).join('');
   $('fontes').textContent='Fontes: '+R.config.fontes.join(' · ')+'. Este app só organiza o que foi prescrito. Dúvidas sobre dose ou horário: fale com o médico ou a nutricionista.';
 }
+$('testaAtalho').onclick=()=>{abreAtalho(10);$('testaMsg').textContent='Enviei o pedido ao Atalhos. Se ele abriu e o temporizador começou, está funcionando. Se o iPhone não abriu nada, me conte o que apareceu.'};
 $('baixar').onclick=async()=>{
   const msg=$('baixarMsg');
   try{const dl=await window.claude?.use?.('downloads');if(!dl){msg.textContent='Não dá para baixar por aqui. Peça o arquivo minha-rotina.ics no chat.';return}
