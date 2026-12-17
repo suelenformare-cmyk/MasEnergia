@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Passo a passo no iPhone</title>
+<meta name="claude:search" content="Guia ilustrado, com desenhos de telas de iPhone, para colocar um app da web na tela de início, receber notificações de lembretes pelo app Calendário e criar um atalho que liga o timer do iPhone no descanso do treino. Cada passo mostra a tela e onde tocar. Parecido com um tutorial ou manual de configuração.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f2ed,#111215);--card:light-dark(#fff,#1c1e22);--ink:light-dark(#17181c,#f2f1ee);--mut:light-dark(#5b5e66,#a6a9b0);--line:light-dark(#ebe4dc,#2e3036);--brand:#ff5a36;--on:#1b0f0a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1}
+.wrap{max-width:900px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+.band{background:var(--brand);color:var(--on);padding:max(22px,env(safe-area-inset-top)) 0 24px}
+.band h1{font-size:clamp(28px,7vw,40px);font-weight:700;letter-spacing:-.01em}
+.band p{margin:8px 0 0;font-weight:500;max-width:60ch}
+.scroll{display:flex;gap:8px;overflow-x:auto;margin-top:16px;scrollbar-width:none}
+.scroll a{flex:none;color:var(--on);font-weight:600;text-decoration:none;border:2px solid var(--on);border-radius:999px;padding:6px 14px}
+section{padding:30px 0 8px}
+section>h2{font-size:24px;font-weight:700;margin-bottom:4px}
+section>p{margin:0 0 16px;color:var(--mut)}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.st{overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;display:grid;grid-template-rows:auto 1fr;gap:12px;justify-items:center}
+.st .cap{align-self:start;justify-self:stretch;display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:start}
+.st .n{width:32px;height:32px;border-radius:50%;background:var(--brand);color:var(--on);display:grid;place-content:center;font-weight:700}
+.st .cap b{display:block;font-size:17px;font-weight:600;line-height:1.25}
+.st span.d{display:block;overflow-wrap:anywhere;color:var(--mut);font-size:15px;margin-top:2px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;margin-top:16px}
+.box h3{font-size:18px;font-weight:600;margin-bottom:6px}
+.box ul{margin:6px 0 0;padding-left:20px}.box li{margin:6px 0}
+.warn{border-color:var(--brand);border-width:2px}
+/* iPhone desenhado (sempre claro, como o iPhone em modo claro) */
+.ph{width:220px;aspect-ratio:9/19.3;border-radius:36px;background:#1a1a1c;padding:8px;box-shadow:0 10px 24px rgb(0 0 0/.18)}
+.s{position:relative;height:100%;border-radius:29px;overflow:hidden;background:#f2f2f7;color:#000;font:11px/1.3 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;display:flex;flex-direction:column;color-scheme:light}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:7px 18px 2px;font-weight:600;font-size:11px;flex:none}
+.sb i{width:62px;height:18px;border-radius:10px;background:#000;display:block}
+.nb{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 12px;font-weight:600;flex:none;white-space:nowrap}
+.nb .bl{color:#007aff;font-weight:500}
+.tt{font-size:22px;font-weight:700;padding:2px 14px 8px;flex:none}
+.grp{background:#fff;border-radius:10px;margin:0 10px 10px}
+.row{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #e5e5ea;min-height:32px}
+.row:last-child{border-bottom:0}
+.row .ic{width:20px;height:20px;border-radius:5px;flex:none;display:grid;place-content:center;color:#fff;font-size:11px;font-weight:700}
+.row em{margin-left:auto;font-style:normal;color:#8e8e93}
+.tg{margin-left:auto;width:34px;height:20px;border-radius:10px;background:#34c759;position:relative;flex:none}
+.tg::after{content:"";position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+.lbl{font-size:10px;color:#6d6d72;padding:6px 22px 4px;text-transform:uppercase}
+.fill{flex:1}
+.dim{position:absolute;inset:0;background:rgb(0 0 0/.25)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#f2f2f7;border-radius:16px 16px 0 0;padding:8px 0 14px}
+.pop{position:absolute;right:10px;bottom:56px;width:150px;background:rgb(250 250 250/.97);border-radius:12px;box-shadow:0 8px 24px rgb(0 0 0/.25);overflow:hidden}
+.pop .row{padding:9px 12px}
+.app{background:#f6f2ed}
+.app .hd{background:#ff5a36;color:#1b0f0a;padding:6px 12px 10px;text-align:center;font-weight:700;font-size:15px}
+.ph-card{background:#fff;border-radius:12px;margin:8px 10px 0;padding:10px;border:1px solid #ebe4dc}
+.bar{height:7px;border-radius:4px;background:#e9e4de;margin:5px 0}
+.saf{margin:auto 8px 12px;display:flex;align-items:center;gap:6px}
+.saf .u{flex:1;background:#fff;border-radius:18px;padding:8px 12px;text-align:center;box-shadow:0 2px 6px rgb(0 0 0/.12);font-weight:500}
+.saf .r{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-content:center;box-shadow:0 2px 6px rgb(0 0 0/.12);font-weight:700;color:#007aff}
+.btn{display:block;text-align:center;border-radius:12px;padding:9px;font-weight:600;margin:8px 10px 0}
+.home{background:linear-gradient(160deg,#ffb38a,#ff6a4d 45%,#7b3fa0)}
+.icons{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px;padding:14px 14px}
+.icons div{display:grid;justify-items:center;gap:3px;color:#fff;font-size:9px;text-shadow:0 1px 2px rgb(0 0 0/.4)}
+.icons i{width:40px;height:40px;border-radius:11px;background:rgb(255 255 255/.55);display:block}
+.icons i.me{background:#ff5a36;display:grid;place-content:center}
+.lock{background:linear-gradient(170deg,#3a2a5c,#120d1f);color:#fff;text-align:center}
+.alert{position:absolute;left:28px;right:28px;top:38%;background:rgb(245 245 245/.98);border-radius:14px;text-align:center;overflow:hidden;box-shadow:0 10px 30px rgb(0 0 0/.3)}
+.alert p{margin:0;padding:12px 12px 10px}
+.alert .bt{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #d1d1d6}
+.alert .bt span{padding:9px;color:#007aff}
+.alert .bt span+span{border-left:1px solid #d1d1d6;font-weight:600}
+.act{background:#fff;border-radius:12px;margin:4px 10px;padding:10px;line-height:1.9;font-size:12px}
+.pill{white-space:nowrap;display:inline-block;line-height:1.5;background:#e5f0ff;color:#007aff;border-radius:6px;padding:2px 6px;font-weight:600}
+.kb{margin-top:auto;height:120px;background:#d1d3d9}
+/* toque */
+.tap{position:relative;outline:3px solid #ff5a36;outline-offset:2px;border-radius:9px;z-index:2}
+.tap::after{content:"";position:absolute;right:-8px;bottom:-9px;width:16px;height:16px;border-radius:50%;background:rgb(255 90 54/.35);border:2px solid #ff5a36;pointer-events:none}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+ <h1>Passo a passo no iPhone</h1>
+ <p>Ícone do app na tela de início, notificações dos lembretes e o atalho do descanso. O círculo laranja mostra onde tocar.</p>
+ <nav class="scroll" aria-label="Seções"><a href="#icone">1. Ícone</a><a href="#avisos">2. Notificações</a><a href="#atalho">3. Atalho do descanso</a><a href="#dois">Dois iPhones</a></nav>
+</div></header>
+<main class="wrap" id="main"></main>
+<script>
+{
+const ph=(cls,html)=>`<div class="ph" aria-hidden="true"><div class="s ${cls}"><div class="sb"><span>9:41</span><i></i><span>100%</span></div>${html}</div></div>`;
+const row=(t,{ic,cor,em,tap,tg}={})=>`<div class="row${tap?' tap':''}">${ic?`<span class="ic" style="background:${cor||'#8e8e93'}">${ic}</span>`:''}<span>${t}</span>${em?`<em>${em}</em>`:''}${tg?'<span class="tg"></span>':''}</div>`;
+const appFundo=(extra='')=>`<div class="hd">Minha rotina</div><div class="ph-card"><div class="bar" style="width:40%"></div><div class="bar"></div><div class="bar" style="width:70%"></div></div><div class="ph-card"><div class="bar" style="width:50%"></div><div class="bar"></div></div>${extra}`;
+
+const SEC=[
+{id:'icone',t:'1. Ícone do app na tela de início',p:'Faça uma vez em cada iPhone. Depois é só tocar no ícone, sem passar pela conversa.',st:[
+ ['Abra o link no Safari','claude.ai/artifact/GUhamkHAi2redE54VTRD1Z. Entre na conta Claude se pedir. Depois toque em •••.',ph('app',appFundo(`<div class="saf"><span class="r">‹</span><span class="u">claude.ai</span><span class="r tap">•••</span></div>`))],
+ ['Toque em Compartilhar','Se o seu Safari já mostra o quadrado com a seta, toque direto nele.',ph('app',appFundo(`<div class="dim"></div><div class="pop">${row('Compartilhar',{tap:1})}${row('Adicionar aos Favoritos')}${row('Nova Aba')}</div>`))],
+ ['Adicionar à Tela de Início','Role a lista para baixo até achar essa opção.',ph('app',appFundo(`<div class="dim"></div><div class="sheet"><div class="lbl">Minha rotina · claude.ai</div><div class="grp">${row('Copiar',{em:'⧉'})}${row('Adicionar à Lista de Leitura',{em:'○○'})}${row('Adicionar aos Favoritos',{em:'☆'})}${row('Adicionar à Tela de Início',{em:'⊞',tap:1})}</div></div>`))],
+ ['Deixe “Abrir como App Web” ligado','Confira o nome Minha rotina e toque em Adicionar.',ph('',`<div class="nb"><span class="bl">Cancelar</span><span></span><span class="bl tap">Adicionar</span></div><div class="grp" style="margin-top:8px">${row('<b>Minha rotina</b>',{ic:'✓',cor:'#ff5a36'})}${row('Abrir como App Web',{tg:1})}</div><p style="padding:0 16px;color:#6d6d72">Um ícone será adicionado à Tela de Início.</p>`)],
+ ['Abra pelo ícone e entre de novo','O ícone guarda o login separado do Safari: entre na conta Claude mais uma vez. Seus registros aparecem iguais.',ph('home',`<div class="icons">${Array.from({length:11},(_,i)=>i===6?`<div class="tap" style="border-radius:12px"><i class="me">✓</i>Minha rotina</div>`:'<div><i></i>App</div>').join('')}</div>`)]
+]},
+{id:'avisos',t:'2. Notificações dos lembretes',p:'Os avisos de remédio, refeição, água e treino chegam pelo app Calendário, na hora certa, mesmo com o app fechado.',st:[
+ ['Crie o calendário Minha rotina','App Calendário › Calendários (embaixo) › Adicionar Calendário. Escolha a conta iCloud e dê o nome Minha rotina.',ph('',`<div class="nb"><span></span><span>Calendários</span><span class="bl">OK</span></div><div class="lbl">iCloud</div><div class="grp">${row('Casa',{ic:'✓',cor:'#34c759'})}${row('Trabalho',{ic:'✓',cor:'#007aff'})}</div><div class="fill"></div><div class="grp tap" style="margin-bottom:14px">${row('<span style="color:#007aff">Adicionar Calendário</span>')}</div>`)],
+ ['Baixe os lembretes no app','No Minha rotina: Início › Avisos, ícone e atalho › Baixar lembretes (.ics).',ph('app',`<div class="hd">Minha rotina</div><div class="ph-card"><b style="font-size:13px">Lembretes no iPhone</b><div class="bar"></div><div class="bar" style="width:60%"></div><span class="btn tap" style="background:#17181c;color:#fff;margin:8px 0 0">Baixar lembretes (.ics)</span></div>`)],
+ ['Salvar em Arquivos','Escolha Salvar em Arquivos e salve em Downloads.',ph('app',appFundo(`<div class="dim"></div><div class="sheet"><div class="lbl">minha-rotina.ics</div><div class="grp">${row('Copiar',{em:'⧉'})}${row('Salvar em Arquivos',{em:'🗀',tap:1})}${row('Imprimir',{em:'⎙'})}</div></div>`))],
+ ['Abra o arquivo no app Arquivos','Arquivos › Downloads › toque em minha-rotina.ics.',ph('',`<div class="nb"><span class="bl">‹ Procurar</span><span>Downloads</span><span></span></div><div class="grp" style="margin-top:6px">${row('foto.jpg',{ic:'▣',cor:'#8e8e93'})}${row('<b>minha-rotina.ics</b>',{ic:'31',cor:'#ff3b30',em:'14 KB',tap:1})}${row('documento.pdf',{ic:'▤',cor:'#8e8e93'})}</div>`)],
+ ['Adicionar Todos › Minha rotina','Toque em Adicionar Todos e escolha o calendário Minha rotina. Faça isso uma vez só.',ph('',`<div class="nb"><span class="bl">Cancelar</span><span>22 eventos</span><span class="bl tap">Adicionar Todos</span></div><div class="grp" style="margin-top:6px">${row('Ao acordar',{em:'07:30'})}${row('Beber água',{em:'08:30'})}${row('Treino',{em:'09:30'})}${row('Almoço',{em:'14:00'})}${row('Jantar',{em:'20:00'})}</div><div class="lbl">Adicionar a</div><div class="grp">${row('Minha rotina',{ic:'✓',cor:'#ff5a36'})}</div>`)],
+ ['Ligue as notificações','Ajustes › Notificações › Calendário: ligue Permitir Notificações e deixe Tela Bloqueada e Banners marcados.',ph('',`<div class="nb"><span class="bl">‹ Notificações</span><span>Calendário</span><span></span></div><div class="grp tap" style="margin-top:8px">${row('Permitir Notificações',{tg:1})}</div><div class="lbl">Alertas</div><div class="grp">${row('Tela Bloqueada',{em:'✓'})}${row('Central de Notificações',{em:'✓'})}${row('Banners',{em:'✓'})}</div>`)]
+]},
+{id:'atalho',t:'3. Atalho do descanso do treino',p:'Com ele, ao concluir cada série, o app liga o Timer do iPhone: a contagem aparece na tela bloqueada e na Dynamic Island, e o alarme toca no fim.',st:[
+ ['Abra o app Atalhos e toque em +','O app Atalhos já vem no iPhone. Se não achar, baixe grátis na App Store.',ph('',`<div class="nb"><span class="bl">Selecionar</span><span></span><span class="bl tap" style="font-size:18px;padding:0 4px">+</span></div><div class="tt">Atalhos</div><div class="icons" style="grid-template-columns:1fr 1fr;padding:4px 10px">${['#5e5ce6','#ff9f0a','#30b0c7','#ff375f'].map(c=>`<div style="text-shadow:none"><i style="width:100%;height:56px;border-radius:12px;background:${c}"></i></div>`).join('')}</div>`)],
+ ['Busque “timer” e toque em Iniciar Timer','Em Adicionar Ação, digite timer na busca. A ação é do app Relógio.',ph('',`<div class="nb"><span class="bl">Cancelar</span><span>Novo Atalho</span><span class="bl">OK</span></div><div class="grp" style="margin-top:6px">${row('🔍 timer')}</div><div class="lbl">Relógio</div><div class="grp">${row('Iniciar Timer',{ic:'◷',cor:'#ff9500',tap:1})}${row('Pausar Timer',{ic:'◷',cor:'#ff9500'})}</div><div class="kb"></div>`)],
+ ['Troque a duração por “Entrada do Atalho”','Toque no número azul, escolha Entrada do Atalho e deixe a unidade em segundos. Se pedir o que fazer sem entrada, escolha Continuar.',ph('',`<div class="nb"><span class="bl">Cancelar</span><span>Novo Atalho</span><span class="bl">OK</span></div><div class="act">Iniciar timer por <span class="pill tap">Entrada do Atalho</span> <span class="pill">segundos</span></div><div class="lbl">Variáveis</div><div class="grp">${row('Entrada do Atalho',{ic:'↪',cor:'#5e5ce6'})}${row('Pergunte Cada Vez',{ic:'?',cor:'#8e8e93'})}</div>`)],
+ ['Dê o nome “Descanso treino”','Toque no nome do atalho no alto, escreva Descanso treino exatamente assim e toque em OK.',ph('',`<div class="nb"><span class="bl">Cancelar</span><span style="border:1px solid #c7c7cc;border-radius:6px;padding:2px 8px;background:#fff">Descanso treino</span><span class="bl tap">OK</span></div><div class="act">Iniciar timer por <span class="pill">Entrada do Atalho</span> <span class="pill">segundos</span></div><div class="kb"></div>`)],
+ ['Teste pelo Minha rotina','Início › Avisos, ícone e atalho › Testar o atalho (10 segundos). Na pergunta do iPhone, toque em Abrir.',ph('app',appFundo(`<div class="dim"></div><div class="alert"><p><b>Abrir em “Atalhos”?</b></p><div class="bt"><span>Cancelar</span><span class="tap">Abrir</span></div></div>`))],
+ ['Pronto: o descanso na tela bloqueada','O timer aparece na tela bloqueada e na Dynamic Island. No treino guiado, ligue “Aviso na tela bloqueada” no descanso.',ph('lock',`<div style="margin:6px auto 0;background:#000;border-radius:14px;padding:4px 12px;font-weight:600;display:flex;gap:16px;font-size:11px"><span style="color:#ff9f0a">◷</span><span style="color:#ff9f0a">0:08</span></div><div style="font-size:15px;margin-top:20px">quinta-feira, 17 de dezembro</div><div style="font-size:58px;font-weight:700;line-height:1">9:41</div><div class="fill"></div><div style="margin:0 10px 30px;background:rgb(255 255 255/.18);border-radius:18px;padding:12px;display:flex;justify-content:space-between;align-items:center"><span style="text-align:left"><b>Timer</b><br>Descanso treino</span><span style="font-size:28px;color:#ff9f0a;font-weight:600">0:08</span></div>`)]
+]}
+];
+document.getElementById('main').innerHTML=SEC.map(s=>`<section id="${s.id}"><h2>${s.t}</h2><p>${s.p}</p><div class="steps">${s.st.map((x,i)=>`<div class="st">${x[2]}<div class="cap"><span class="n">${i+1}</span><span><b>${x[0]}</b><span class="d">${x[1]}</span></span></div></div>`).join('')}</div></section>`).join('')
++`<section id="dois"><h2>Se você usa dois iPhones</h2><p>Tudo que você marca no app aparece nos dois, porque fica salvo na sua conta Claude.</p>
+<div class="box"><h3>Em cada iPhone</h3><ul><li><b>Ícone:</b> repita a parte 1 em cada aparelho e entre na conta Claude em cada um.</li><li><b>Atalho:</b> se os dois usam o mesmo Apple ID com iCloud ligado para Atalhos, ele aparece sozinho no outro. Se não, repita a parte 3.</li></ul></div>
+<div class="box warn"><h3>Lembretes: importe uma vez só</h3><ul><li>Com o <b>mesmo Apple ID</b> e o calendário Minha rotina criado no <b>iCloud</b>, os lembretes aparecem nos dois iPhones sozinhos. Não importe o arquivo de novo, senão cada aviso chega duplicado.</li><li>Com <b>Apple IDs diferentes</b>, faça a parte 2 inteira em cada iPhone.</li><li>Em qualquer caso, ligue as notificações do Calendário (passo 6 da parte 2) nos dois.</li></ul></div>
+<div class="box"><h3>Se algo não funcionar</h3><ul><li><b>Não chegou notificação:</b> confira se um modo Foco (Não Perturbe, Sono) está ligado.</li><li><b>O botão de testar não abriu o Atalhos:</b> confira se o nome é exatamente Descanso treino. Se ainda assim não abrir, me conte o que apareceu na tela.</li><li><b>O timer não veio com 10 segundos:</b> no passo 3 da parte 3, troque Entrada do Atalho por um número fixo, como 60.</li></ul></div></section>`;
+}
+</script>
+</body>
+</html>
