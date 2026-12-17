@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Minha rotina</title>
-<meta name="claude:search" content="App pessoal de rotina de saúde para celular: início em cartões com água, treino do dia com meta semanal, refeições para registrar o que comeu (também por foto do prato) e checklist de remédios e suplementos. Tem treino guiado série por série com cronômetro de descanso, evolução do peso até a meta, cardápio com lista de substituição e lembretes para o calendário. Parecido com um app de dieta, treino e hábitos.">
+<meta name="claude:search" content="App pessoal de rotina de saúde para celular: início em cartões com água, treino do dia com meta semanal, refeições para registrar o que comeu (também por foto do prato) e checklist de remédios e suplementos. Tem treino guiado série por série com repetições, carga, cronômetro do treino e do descanso e histórico de treinos, evolução do peso até a meta, cardápio com lista de substituição e lembretes para o calendário. Parecido com um app de dieta, treino e hábitos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -183,7 +183,7 @@ dialog::backdrop{background:rgb(10 8 6/.5)}
 .gtop p{flex:1;margin:0;font-weight:600}
 .gbar{height:6px;border-radius:4px;background:var(--soft);margin:10px 0 14px;overflow:hidden}
 .gbar i{display:block;height:100%;background:var(--brand)}
-.gimg{width:min(100%,300px,34dvh);aspect-ratio:1;object-fit:cover;border-radius:22px;background:#f7f4f0;display:block;margin:0 auto 14px}
+.gimg{width:min(100%,280px,28dvh);aspect-ratio:1;object-fit:cover;border-radius:22px;background:#f7f4f0;display:block;margin:0 auto 14px}
 .gname{font-size:28px;font-weight:800;letter-spacing:-.01em}
 .sets{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 .sets span{min-width:64px;text-align:center;border-radius:14px;border:2px solid var(--line);padding:6px 10px;font-weight:600}
@@ -191,6 +191,12 @@ dialog::backdrop{background:rgb(10 8 6/.5)}
 .sets span.a{border-color:var(--brand)}
 .relogio{font-size:clamp(72px,24vw,120px);font-weight:800;text-align:center;line-height:1;letter-spacing:-.03em;margin:20px 0 8px;font-variant-numeric:tabular-nums}
 .gb{display:grid;gap:10px}
+.gtot{display:grid;text-align:right;line-height:1.1}.gtot small{font-size:13px;color:var(--mut)}.gtot b{font-size:22px;font-variant-numeric:tabular-nums}
+.gaviso{position:fixed;z-index:3;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;max-width:600px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:20px;padding:14px 16px;font-weight:700;font-size:17px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgb(0 0 0/.3);animation:desce .35s ease-out}
+.gaviso[hidden]{display:none}
+@keyframes desce{from{transform:translateY(-120%)}}
+.gres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.gres span{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;display:grid}.gres small{color:var(--mut);font-size:13px}.gres b{font-size:20px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gl{list-style:none;padding:0;margin:6px 0}.gl li{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}
 .gb .btn.b{min-height:58px;font-size:18px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:600px){table{font-size:14px}}
@@ -245,6 +251,8 @@ dialog::backdrop{background:rgb(10 8 6/.5)}
     <button class="btn p">Registrar</button>
    </form>
   </div>
+  <h2>Treinos feitos</h2>
+  <div id="sessoes"></div>
   <h2>Histórico de cargas</h2>
   <div id="cargas"></div>
  </section>
@@ -279,6 +287,18 @@ dialog::backdrop{background:rgb(10 8 6/.5)}
     <li><span>Confira em <b>Ajustes → Notificações → Calendário</b> se as notificações estão ligadas.</span></li>
    </ol>
   </div>
+  <h2>Descanso na tela bloqueada</h2>
+  <div class="card">
+   <p style="margin-top:0">Página da web não consegue tocar alarme nem aparecer na tela bloqueada. Para isso, o treino guiado aciona o <b>Temporizador do próprio iPhone</b> por um atalho: a contagem aparece na tela bloqueada e na Dynamic Island, e o alarme toca no fim. Configure uma vez:</p>
+   <ol class="steps">
+    <li><span>Abra o app <b>Atalhos</b> e toque em <b>+</b>.</span></li>
+    <li><span>Toque em <b>Adicionar ação</b>, busque <b>Iniciar temporizador</b> e toque nela.</span></li>
+    <li><span>Toque no número da duração, escolha <b>Entrada do atalho</b> e deixe a unidade em <b>segundos</b>. Se pedir o que fazer sem entrada, escolha <b>Continuar</b>.</span></li>
+    <li><span>Toque no nome no alto e renomeie para <b>Descanso treino</b>, exatamente assim. Toque em <b>OK</b>.</span></li>
+    <li><span>No treino guiado, na tela de descanso, ligue <b>Aviso na tela bloqueada</b>. Na primeira vez o iPhone pergunta se pode abrir o Atalhos: toque em <b>Abrir</b>. Depois, volte para cá pelo canto superior esquerdo.</span></li>
+   </ol>
+   <p class="nota" style="margin:0">Se a duração não vier certa, troque “Entrada do atalho” por um número fixo, como 60 segundos. O som do alarme é escolhido no app Relógio, em Temporizador.</p>
+  </div>
   <h2>Todos os lembretes</h2>
   <div class="card tw"><table><thead><tr><th>Hora</th><th>Lembrete</th><th>Dias</th><th>Até</th></tr></thead><tbody id="tabLemb"></tbody></table></div>
   <p class="nota" id="fontes"></p>
@@ -297,7 +317,7 @@ dialog::backdrop{background:rgb(10 8 6/.5)}
  <div class="shb" id="shB"></div>
  <div class="shf" id="shF"></div>
 </div></dialog>
-<dialog id="guiado" class="full" aria-label="Treino guiado"><div class="g" id="gB"></div></dialog>
+<dialog id="guiado" class="full" aria-label="Treino guiado"><div class="gaviso" id="gAv" role="status" hidden></div><div class="g" id="gB"></div></dialog>
 <input type="file" id="fotoIn" accept="image/*" hidden>
 <script>
 {
@@ -326,10 +346,10 @@ const IC={
   cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'
 };
 const COR={shot:'#0b8f7d',cafe:'#d98a1f',almoco:'#2f9a57',lanche:'#2f7fd8',jantar:'#7b5cd6'};
-const K='minhaRotina.v1',KG='minhaRotina.treino',KD='minhaRotina.descanso';
+const K='minhaRotina.v1',KG='minhaRotina.treino',KD='minhaRotina.descanso',KA='minhaRotina.atalho';
 const P=R.config.peso||{},CUMPRE=R.config.dia_cumprido||.8;
-let S={dias:{},peso:{},cargas:{}};
-try{const l=JSON.parse(localStorage.getItem(K));if(l)S={dias:l.dias||{},peso:l.peso||{},cargas:l.cargas||{}}}catch(e){}
+let S={dias:{},peso:{},cargas:{},treinos:{}};
+try{const l=JSON.parse(localStorage.getItem(K));if(l)S={dias:l.dias||{},peso:l.peso||{},cargas:l.cargas||{},treinos:l.treinos||{}}}catch(e){}
 let sel=hoje(),aba='hoje',db=null,base=null;
 const fila={};
 const salvaLocal=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
@@ -434,7 +454,7 @@ function renderEvo(el){
 function parseSeries(s){const m=/^(\d+)\s*x\s*(\d+)$/i.exec(s.trim());return m?Array(+m[1]).fill(m[2]):s.split('/').map(x=>x.trim())}
 const exsDe=f=>f.blocos.flatMap(b=>b.ex.map(e=>({...e,bloco:b.n||''})));
 let G=null;try{G=JSON.parse(localStorage.getItem(KG))}catch(e){}
-if(G&&G.d!==hoje())G=null;
+if(G&&(G.d!==hoje()||!G.sets))G=null;
 const salvaG=()=>{try{G?localStorage.setItem(KG,JSON.stringify(G)):localStorage.removeItem(KG)}catch(e){}};
 function cartaoTreino(){
   const f=fichaDo(sel),dd=dia(sel),sem=semanaTreino(sel),feitos=sem.filter(x=>x.f).length,eHoje=sel===hoje();
@@ -502,61 +522,104 @@ $('ficha').addEventListener('click',e=>{
 });
 
 /* ---------- Treino guiado ---------- */
-const dlgG=$('guiado');let tick=null,audio=null;
+const dlgG=$('guiado');let tick=null,audio=null,wl=null,tAv=null;
 const descanso=()=>Number(localStorage.getItem(KD))||60;
+const atalhoOn=()=>localStorage.getItem(KA)==='1';
+const novoId=()=>'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const mmss=ms=>{const s=Math.max(0,Math.round(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s/60)%60;return (h?h+':'+pad(m):m)+':'+pad(s%60)};
+const durTxt=ms=>{const m=Math.round(ms/6e4);return m>=60?Math.floor(m/60)+' h '+pad(m%60)+' min':m+' min'};
+const repsN=r=>{const n=parseInt(r,10);return isNaN(n)?'':n};
+const setsTxt=l=>(l||[]).map(x=>`${x.reps||'?'}×${x.kg!=null?num(x.kg):'–'}`).join(' · ');
+async function acordado(){try{if(navigator.wakeLock&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(e){wl=null}}
 function iniciarGuiado(){
-  try{audio=audio||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
-  if(!G){const fid=fichaId(hoje());if(!fid)return;G={d:hoje(),fid,i:0,s:0,kg:{},ids:{},ini:Date.now(),rest:0,fim:0};salvaG()}
-  dlgG.showModal();renderG();
+  try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume?.()}catch(e){}
+  if(!G){const fid=fichaId(hoje());if(!fid)return;const t=Date.now();G={d:hoje(),fid,i:0,s:0,sets:{},ids:{},ini:t,serieIni:t,rest:0,restIni:0,ult:null,fim:0};salvaG()}
+  dlgG.showModal();acordado();renderG();
 }
-function bip(){navigator.vibrate?.([250,120,250]);try{if(!audio)return;[0,.35].forEach(t=>{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g).connect(audio.destination);o.start(audio.currentTime+t);o.stop(audio.currentTime+t+.2)})}catch(e){}}
-const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+pad(s%60)};
+function bip(){navigator.vibrate?.([300,150,300]);try{if(!audio)return;audio.resume?.();[0,.3,.6].forEach(t=>{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=t===.6?1175:880;g.gain.value=.2;o.connect(g).connect(audio.destination);o.start(audio.currentTime+t);o.stop(audio.currentTime+t+.18)})}catch(e){}}
+function aviso(t){const el=$('gAv');el.innerHTML=svg('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>')+`<span>${esc(t)}</span>`;el.hidden=false;clearTimeout(tAv);tAv=setTimeout(()=>{el.hidden=true},6000)}
+function abreAtalho(seg){try{window.open('shortcuts://run-shortcut?name='+encodeURIComponent('Descanso treino')+'&input=text&text='+seg,'_blank')}catch(e){}}
+function fimDescanso(t){
+  if(G.ult){const[i,k]=G.ult,x=G.sets[i]&&G.sets[i][k];if(x)x.desc=Math.round((t-G.restIni)/1000)}
+  G.rest=0;G.serieIni=t;salvaG();
+}
 function salvaCargaEx(i){
-  const f=R.fichas[G.fid],e=exsDe(f)[i],ks=(G.kg[i]||[]).filter(x=>x!=null);if(!ks.length)return;
-  const id=G.ids[i]||('c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));G.ids[i]=id;
-  S.cargas[id]={ex:e.n,kg:Math.max(...ks),s:f.series,d:G.d,t:Date.now()};grava('/perfil/cargas/'+id,S.cargas[id]);
+  const f=R.fichas[G.fid],e=exsDe(f)[i],l=G.sets[i]||[],ks=l.map(x=>x.kg).filter(x=>x!=null);if(!ks.length)return;
+  const id=G.ids[i]||novoId();G.ids[i]=id;
+  S.cargas[id]={ex:e.n,kg:Math.max(...ks),s:setsTxt(l),d:G.d,t:Date.now()};grava('/perfil/cargas/'+id,S.cargas[id]);
+}
+function atualizaRelogios(){
+  if(!G)return;const n=Date.now();
+  const t=$('gTot');if(t)t.textContent=mmss(n-G.ini);
+  if(G.rest){if(G.rest<=n){const atraso=n-G.rest;fimDescanso(G.rest);bip();const f=R.fichas[G.fid],reps=parseSeries(f.series);aviso(atraso>4000?`O descanso acabou há ${mmss(atraso)}. Bora!`:`Descanso acabou · série ${G.s+1} de ${reps.length}`);renderG();return}
+    const r=$('rel');if(r)r.textContent=mmss(G.rest-n)}
+  const s=$('gSer');if(s)s.textContent=mmss(n-G.serieIni);
 }
 function renderG(){
   clearInterval(tick);
   if(!G){dlgG.close();return}
   const f=R.fichas[G.fid],exs=exsDe(f),reps=parseSeries(f.series),N=exs.length,el=$('gB');
-  const topo=(t)=>`<div><div class="gtop"><button class="x" data-g="sair" aria-label="Sair do treino guiado">✕</button><p>${t}</p><span class="nota">${Math.floor((Date.now()-G.ini)/6e4)} min</span></div><div class="gbar"><i style="width:${Math.min(G.i,N)/N*100}%"></i></div></div>`;
+  const topo=(t)=>`<div><div class="gtop"><button class="x" data-g="sair" aria-label="Sair do treino guiado">✕</button><p>${t}</p><span class="gtot"><small>Treino</small><b id="gTot">${mmss(Date.now()-G.ini)}</b></span></div><div class="gbar"><i style="width:${Math.min(G.i,N)/N*100}%"></i></div></div>`;
+  tick=setInterval(atualizaRelogios,500);
   if(G.fim){
-    const min=Math.round((Date.now()-G.ini)/6e4);
-    el.innerHTML=topo('Último passo')+`<div><p class="gname" style="margin:10px 0 6px">${esc(f.cardio.replace(/^\+\s*/,''))}</p><p class="nota">Musculação concluída em ${min} min.</p><ul>${exs.map((e,i)=>{const k=(G.kg[i]||[]).filter(x=>x!=null);return `<li>${esc(e.n)}${k.length?` · <b>${num(Math.max(...k))} kg</b>`:''}</li>`}).join('')}</ul></div><div class="gb"><button class="btn b" data-g="concluir">${svg(IC.check)}Concluir treino</button><button class="btn" data-g="voltar">Voltar ao último exercício</button></div>`;
+    const dur=Date.now()-G.ini,vol=exs.reduce((a,e,i)=>a+(G.sets[i]||[]).reduce((b,x)=>b+(x.kg||0)*(Number(x.reps)||0),0),0);
+    el.innerHTML=topo('Último passo')+`<div style="overflow-y:auto"><p class="gname" style="margin:10px 0 6px">${esc(f.cardio.replace(/^\+\s*/,''))}</p>
+     <div class="gres"><span><small>Musculação</small><b>${durTxt(dur)}</b></span><span><small>Volume</small><b>${num(vol,0)} kg</b></span><span><small>Séries</small><b>${exs.reduce((a,e,i)=>a+(G.sets[i]||[]).length,0)}</b></span></div>
+     <ul class="gl">${exs.map((e,i)=>`<li><b>${esc(e.n)}</b><span class="nota">${setsTxt(G.sets[i])||'pulado'}</span></li>`).join('')}</ul></div>
+     <div class="gb"><button class="btn b" data-g="concluir">${svg(IC.check)}Concluir treino</button><button class="btn" data-g="voltar">Voltar ao último exercício</button></div>`;
     return;
   }
-  const e=exs[G.i],feitas=(G.kg[G.i]||[]).length,u=ultima(e.n);
-  if(G.rest>Date.now()){
-    const prox=G.s===0?`Próximo: ${esc(e.n)}`:`Próxima: série ${G.s+1} de ${reps.length} · ${esc(reps[G.s])} reps`;
-    el.innerHTML=topo('Descanso')+`<div><div class="relogio" id="rel">${mmss(G.rest-Date.now())}</div><p style="text-align:center;font-weight:600;margin:0">${prox}</p><div class="row" style="justify-content:center;margin-top:18px"><button class="pill" data-g="m15">−15 s</button><button class="pill" data-g="p15">+15 s</button></div></div><div class="gb"><button class="btn b" data-g="pular">Pular descanso</button><div class="row" style="justify-content:center"><span class="nota">Descanso padrão:</span>${[45,60,90,120].map(s=>`<button class="pill" data-desc="${s}" aria-pressed="${s===descanso()}" style="${s===descanso()?'background:var(--ink);color:var(--bg)':''}">${s}s</button>`).join('')}</div></div>`;
-    tick=setInterval(()=>{const r=G.rest-Date.now();if(r<=0){G.rest=0;salvaG();bip();renderG()}else{const x=$('rel');if(x)x.textContent=mmss(r)}},250);
+  const e=exs[G.i],feitas=G.sets[G.i]||[],u=ultima(e.n);
+  if(G.rest){
+    const prox=G.s===0?`Próximo: ${esc(e.n)}`:`Próxima: série ${G.s+1} de ${reps.length} · ${esc(reps[G.s])} reps`,ul=G.ult&&G.sets[G.ult[0]]&&G.sets[G.ult[0]][G.ult[1]];
+    el.innerHTML=topo('Descanso')+`<div style="overflow-y:auto"><div class="relogio" id="rel">${mmss(G.rest-Date.now())}</div><p style="text-align:center;font-weight:600;margin:0">${prox}</p>${ul?`<p class="nota" style="text-align:center;margin:4px 0 0">Última série: ${ul.reps||'?'} reps · ${ul.kg!=null?num(ul.kg)+' kg':'sem carga'} · ${mmss(ul.dur*1000)}</p>`:''}<div class="row" style="justify-content:center;margin-top:16px"><button class="pill" data-g="m15">−15 s</button><button class="pill" data-g="p15">+15 s</button></div>
+     <div class="row" style="justify-content:center;margin-top:14px"><span class="nota">Descanso padrão:</span>${[45,60,90,120].map(s=>`<button class="pill" data-desc="${s}" aria-pressed="${s===descanso()}" style="${s===descanso()?'background:var(--ink);color:var(--bg)':''}">${s}s</button>`).join('')}</div>
+     <button class="btn" data-g="atalho" style="width:100%;margin-top:14px" aria-pressed="${atalhoOn()}">${svg('<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/>')}Aviso na tela bloqueada: ${atalhoOn()?'ligado':'desligado'}</button><p class="nota" style="text-align:center;margin:6px 0 0">${atalhoOn()?'Usa o atalho “Descanso treino” e o Temporizador do iPhone.':'Precisa de um atalho no iPhone. Passo a passo em Início › Lembretes no iPhone.'}</p></div>
+     <div class="gb" style="margin-top:12px"><button class="btn b" data-g="pular">Começar a série agora</button></div>`;
     return;
   }
-  const ultKg=(G.kg[G.i]||[]).filter(x=>x!=null).at(-1)??u?.kg??'';
-  el.innerHTML=topo(`Exercício ${G.i+1} de ${N}${e.bloco?' · '+esc(e.bloco):''}`)+`<div style="overflow-y:auto">${e.img?`<img class="gimg" src="img/${e.img}.webp" alt="Ilustração: ${esc(e.n)}">`:''}<p class="gname" style="margin:0">${esc(e.n)}</p>${e.o?`<p class="nota" style="margin:2px 0 0">${esc(e.o)}</p>`:''}<p class="nota" style="margin:4px 0 0">${u?`Última vez: <b style="color:var(--ink)">${num(u.kg)} kg</b> em ${br(u.d)}`:'Primeira vez registrando'}</p>
-   <div class="sets">${reps.map((r,k)=>`<span class="${k<feitas?'f':k===G.s?'a':''}">${k+1}ª · ${esc(r)}</span>`).join('')}</div>
-   <label class="f">Carga desta série (kg)<input id="gkg" type="number" step="0.5" min="0" inputmode="decimal" value="${ultKg}"></label></div>
-   <div class="gb" style="margin-top:14px"><button class="btn b" data-g="serie">${svg(IC.check)}Concluir série ${G.s+1} · ${esc(reps[G.s])} reps</button><div class="row"><button class="btn w" data-g="ant"${G.i===0?' disabled':''}>‹ Anterior</button><button class="btn w" data-g="prox">Pular exercício ›</button></div></div>`;
+  const ultKg=feitas.map(x=>x.kg).filter(x=>x!=null).at(-1)??u?.kg??'';
+  el.innerHTML=topo(`Exercício ${G.i+1} de ${N}${e.bloco?' · '+esc(e.bloco):''}`)+`<div style="overflow-y:auto">${e.img?`<img class="gimg" src="img/${e.img}.webp" alt="Ilustração: ${esc(e.n)}">`:''}<p class="gname" style="margin:0">${esc(e.n)}</p>${e.o?`<p class="nota" style="margin:2px 0 0">${esc(e.o)}</p>`:''}<p class="nota" style="margin:4px 0 0">${u?`Última vez: <b style="color:var(--ink)">${num(u.kg)} kg</b> em ${br(u.d)}${u.s&&/×/.test(u.s)?' · '+esc(u.s):''}`:'Primeira vez registrando'}</p>
+   <div class="sets">${reps.map((r,k)=>`<span class="${k<feitas.length?'f':k===G.s?'a':''}">${k<feitas.length?`${feitas[k].reps||'?'}×${feitas[k].kg!=null?num(feitas[k].kg):'–'}`:`${k+1}ª · ${esc(r)}`}</span>`).join('')}</div>
+</div>
+   <div class="gb" style="margin-top:10px"><p class="nota" style="margin:0">Série ${G.s+1} em andamento: <b id="gSer" style="color:var(--ink)">${mmss(Date.now()-G.serieIni)}</b></p>
+   <div class="row" style="align-items:end;flex-wrap:nowrap"><label class="f" style="flex:1">Repetições<input id="grep" type="number" min="0" step="1" inputmode="numeric" value="${repsN(reps[G.s])}"></label><label class="f" style="flex:1.3">Carga (kg)<input id="gkg" type="number" step="0.5" min="0" inputmode="decimal" value="${ultKg}"></label></div><button class="btn b" data-g="serie">${svg(IC.check)}Concluir série ${G.s+1} de ${reps.length}</button><div class="row"><button class="btn w" data-g="ant"${G.i===0?' disabled':''}>‹ Anterior</button><button class="btn w" data-g="prox">Pular exercício ›</button></div></div>`;
 }
 dlgG.addEventListener('click',e=>{
-  const d=e.target.closest('[data-desc]');if(d){const s=+d.dataset.desc;localStorage.setItem(KD,s);G.rest=Date.now()+s*1000;salvaG();renderG();return}
+  const d=e.target.closest('[data-desc]');if(d&&G){const s=+d.dataset.desc;localStorage.setItem(KD,s);G.rest=G.restIni+s*1000;salvaG();renderG();return}
   const a=e.target.closest('[data-g]')?.dataset.g;if(!a||!G)return;
-  const f=R.fichas[G.fid],exs=exsDe(f),reps=parseSeries(f.series);
+  const f=R.fichas[G.fid],exs=exsDe(f),reps=parseSeries(f.series),agora=Date.now();
   const avanca=()=>{salvaCargaEx(G.i);G.i++;G.s=0;if(G.i>=exs.length){G.fim=1;G.rest=0}};
   if(a==='sair'){clearInterval(tick);salvaG();dlgG.close();renderTudo();return}
-  if(a==='serie'){const v=parseFloat($('gkg').value);(G.kg[G.i]=G.kg[G.i]||[]).push(isNaN(v)?null:v);G.s++;if(G.s>=reps.length)avanca();if(!G.fim)G.rest=Date.now()+descanso()*1000}
-  if(a==='pular'){G.rest=0}
-  if(a==='m15'){G.rest-=15000}
+  if(a==='serie'){const kg=parseFloat($('gkg').value),rp=parseInt($('grep').value,10);
+    (G.sets[G.i]=G.sets[G.i]||[]).push({kg:isNaN(kg)?null:kg,reps:isNaN(rp)?null:rp,dur:Math.round((agora-G.serieIni)/1000),desc:null});
+    G.ult=[G.i,G.sets[G.i].length-1];G.s++;if(G.s>=reps.length)avanca();
+    if(!G.fim){G.restIni=agora;G.rest=agora+descanso()*1000;if(atalhoOn())abreAtalho(descanso())}}
+  if(a==='pular'){fimDescanso(agora)}
+  if(a==='m15'){G.rest=Math.max(agora+1000,G.rest-15000)}
   if(a==='p15'){G.rest+=15000}
-  if(a==='prox'){avanca()}
-  if(a==='ant'&&G.i>0){G.i--;G.s=0;G.kg[G.i]=[];G.rest=0}
-  if(a==='voltar'){G.fim=0;G.i=exs.length-1;G.s=0;G.kg[G.i]=[]}
-  if(a==='concluir'){const ini=G.ini,d0=G.d;muda(d0,n=>{n.c.treino=Date.now();n.tr={ini,fim:Date.now()}});gravaDia(d0);G=null;salvaG();dlgG.close();renderTudo();return}
+  if(a==='atalho'){localStorage.setItem(KA,atalhoOn()?'0':'1')}
+  if(a==='prox'){avanca();if(!G.fim)G.serieIni=agora}
+  if(a==='ant'&&G.i>0){G.i--;G.s=0;G.sets[G.i]=[];G.rest=0;G.serieIni=agora}
+  if(a==='voltar'){G.fim=0;G.i=exs.length-1;G.s=0;G.sets[G.i]=[];G.serieIni=agora}
+  if(a==='concluir'){
+    const id=novoId(),ses={d:G.d,fid:G.fid,nome:f.nome,ini:G.ini,fim:agora,ex:exs.map((x,i)=>({n:x.n,sets:G.sets[i]||[]})).filter(x=>x.sets.length)};
+    S.treinos[id]=ses;grava('/perfil/treinos/'+id,ses);
+    const ini=G.ini,d0=G.d;muda(d0,n=>{n.c.treino=agora;n.tr={ini,fim:agora}});gravaDia(d0);G=null;salvaG();dlgG.close();renderTudo();return}
   salvaG();renderG();
 });
-dlgG.addEventListener('close',()=>clearInterval(tick));
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dlgG.open)renderG()});
+dlgG.addEventListener('close',()=>{clearInterval(tick);try{wl?.release()}catch(e){}wl=null});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dlgG.open){acordado();atualizaRelogios()}});
+
+/* ---------- Histórico de treinos ---------- */
+function renderSessoes(){
+  const l=Object.entries(S.treinos).map(([id,x])=>({id,...x})).sort((a,b)=>b.ini-a.ini).slice(0,20);
+  $('sessoes').innerHTML=l.length?`<div class="card" style="padding-block:4px">${l.map(x=>{
+    const vol=x.ex.reduce((a,e)=>a+e.sets.reduce((b,s)=>b+(s.kg||0)*(Number(s.reps)||0),0),0),ds=x.ex.flatMap(e=>e.sets.map(s=>s.desc)).filter(v=>v!=null),dm=ds.length?Math.round(ds.reduce((a,b)=>a+b,0)/ds.length):null;
+    return `<details><summary>${br(x.d)} · ${esc(x.nome)} <span class="nota">· ${durTxt(x.fim-x.ini)} · ${num(vol,0)} kg</span></summary><p class="nota" style="margin:4px 0 6px">${x.ex.reduce((a,e)=>a+e.sets.length,0)} séries${dm!=null?` · descanso médio ${dm} s`:''}</p><ul class="gl">${x.ex.map(e=>`<li><b>${esc(e.n)}</b><span class="nota">${setsTxt(e.sets)}</span><span class="nota">${e.sets.map(s=>`${mmss(s.dur*1000)}${s.desc!=null?' + '+s.desc+' s desc.':''}`).join(' · ')}</span></li>`).join('')}</ul><button class="lk" data-delt="${esc(x.id)}">Apagar este treino</button></details>`}).join('')}</div>`
+   :'<p class="vazio">Os treinos feitos no modo guiado aparecem aqui, com repetições, carga e tempo de cada série.</p>';
+}
+$('sessoes').addEventListener('click',e=>{const id=e.target.closest('[data-delt]')?.dataset.delt;if(!id||!confirm('Apagar este treino do histórico?'))return;delete S.treinos[id];grava('/perfil/treinos/'+id,null);renderSessoes()});
 
 /* ---------- Refeição (folha) ---------- */
 const dlg=$('sheet');
@@ -723,11 +786,11 @@ $('baixar').onclick=async()=>{
 };
 
 /* ---------- navegação ---------- */
-const rend={hoje:renderHoje,treino:()=>{renderTreinoCards();renderFicha();renderCargas()},peso:renderPeso,cardapio:()=>{},lembretes:()=>{}};
+const rend={hoje:renderHoje,treino:()=>{renderTreinoCards();renderFicha();renderCargas();renderSessoes()},peso:renderPeso,cardapio:()=>{},lembretes:()=>{}};
 function abrir(t){aba=t;document.querySelectorAll('.bn [data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='t-'+t);rend[t]();window.scrollTo({top:0})}
 document.querySelector('.bn').addEventListener('click',e=>{const t=e.target.closest('[data-t]')?.dataset.t;if(t)abrir(t)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(!b)return;if(b.dataset.ir==='treino')fichaSel=null;abrir(b.dataset.ir)});
-const renderTudo=()=>{renderHoje();renderCargas();renderPeso();if(aba==='treino'&&![...document.querySelectorAll('#ficha input')].some(x=>x.value||x===document.activeElement))renderFicha()};
+const renderTudo=()=>{renderHoje();renderCargas();renderSessoes();renderPeso();if(aba==='treino'&&![...document.querySelectorAll('#ficha input')].some(x=>x.value||x===document.activeElement))renderFicha()};
 
 $('cdata').value=$('pdata').value=hoje();
 renderCardapio();renderLembretes();renderTudo();
@@ -761,6 +824,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!dlg.open
     })};
     lista('/perfil/peso','peso','p',i=>i.slice(1));
     lista('/perfil/cargas','cargas','',i=>i);
+    lista('/perfil/treinos','treinos','',i=>i);
   }catch(e){status('Seus registros ficam salvos neste aparelho.')}
 })();
 }
