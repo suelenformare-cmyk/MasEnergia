@@ -141,6 +141,9 @@ def main():
     html = (modelo.replace("/*ROTINA*/null", js(rot))
             .replace("/*ICS*/null", js(ics)))
     (dist / "index.html").write_text(html, encoding="utf-8")
+    import shutil
+    if (RAIZ / "app/img").is_dir():
+        shutil.copytree(RAIZ / "app/img", dist / "img", dirs_exist_ok=True)
     print(f"ok: {ics.count('BEGIN:VEVENT')} lembretes, app {len(html) // 1024} KB")
 
 

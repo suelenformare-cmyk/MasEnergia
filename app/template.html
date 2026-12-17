@@ -70,6 +70,15 @@ form{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1
 label.f{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mut)}
 label.f input{min-height:46px;font-size:16px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
 .ex{padding:14px 0;border-bottom:1px solid var(--line)}
+.exg{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:start}
+.exg>div{display:grid;gap:2px}
+.exn{font-size:18px;line-height:1.2}
+.foto{padding:0;border:0;background:#f7f4f0;border-radius:14px;overflow:hidden;width:104px;aspect-ratio:1;cursor:zoom-in}
+.foto img{width:100%;height:100%;display:block;object-fit:cover}
+.foto.on{grid-column:1/-1;width:100%;max-width:420px;cursor:zoom-out}
+.vid{color:var(--ok);font-weight:600;text-decoration:none;padding:8px 0 2px;min-height:36px;display:inline-block}
+.ex .row .f{min-width:0}
+
 .ex-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
 .ex-top b{font-size:18px}
 .big{font-size:22px;font-weight:700}
@@ -304,12 +313,14 @@ function renderFicha(){
   let n=0;
   $('ficha').innerHTML=`<h2>${esc(f.nome)}</h2><p class="sub nota" style="margin-top:-8px">${esc(f.dias)} · 9:30</p><div class="card"><p style="margin:0">${esc(f.metodo)}</p>${f.aquecimento?`<p style="margin:8px 0 0"><b>Aquecimento:</b> ${esc(f.aquecimento)}</p>`:''}<p class="nota" style="margin:8px 0 0">Registre a carga da série mais pesada.</p></div>`
    +f.blocos.map(b=>(b.n?`<h3 style="margin:18px 0 4px">${esc(b.n)}</h3>`:'')+b.ex.map(e=>{const u=ultima(e.n),i=n++;
-     return `<div class="ex"><div class="ex-top"><span><b>${esc(e.n)}</b>${e.o?`<br><span class="nota">${esc(e.o)}</span>`:''}</span><span class="nota">${u?`Última: <b style="color:var(--ink)">${num(u.kg)} kg</b> em ${br(u.d)}`:'Sem registro'}</span></div><div class="row" style="margin-top:8px"><label class="f" style="flex:1"><span class="nota" style="font-weight:600">Carga (kg)</span><input id="k-${fid}-${i}" type="number" step="0.5" min="0" inputmode="decimal" style="min-height:44px;font-size:16px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%"></label><button class="btn" style="align-self:end" data-salva="${i}" data-n="${esc(e.n)}">Salvar</button></div></div>`}).join('')).join('')
+     const yt='https://www.youtube.com/results?search_query='+encodeURIComponent(e.n+(e.o?' '+e.o:'')+' execução');
+     return `<div class="ex"><div class="exg">${e.img?`<button class="foto" data-zoom aria-label="Ampliar ilustração"><img src="img/${e.img}.webp" alt="Ilustração: ${esc(e.n)}" width="480" height="480" loading="lazy"></button>`:''}<div><b class="exn">${esc(e.n)}</b>${e.o?`<span class="nota">${esc(e.o)}</span>`:''}<span class="nota">${u?`Última: <b style="color:var(--ink)">${num(u.kg)} kg</b> em ${br(u.d)}`:'Sem registro'}</span><a class="vid" href="${yt}" target="_blank" rel="noopener">Ver como fazer ›</a></div></div><div class="row" style="margin-top:8px"><label class="f" style="flex:1"><span class="nota" style="font-weight:600">Carga (kg)</span><input id="k-${fid}-${i}" type="number" step="0.5" min="0" inputmode="decimal" style="min-height:44px;font-size:16px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%"></label><button class="btn" style="align-self:end" data-salva="${i}" data-n="${esc(e.n)}">Salvar</button></div></div>`}).join('')).join('')
    +`<p style="margin-top:16px;font-weight:600">${esc(f.cardio)}</p>`;
   $('ficha').dataset.fid=fid;
 }
 $('fchips').addEventListener('click',e=>{const k=e.target.closest('[data-f]')?.dataset.f;if(k){fichaSel=k;renderFicha()}});
 $('ficha').addEventListener('click',e=>{
+  const z=e.target.closest('[data-zoom]');if(z){z.classList.toggle('on');return}
   const b=e.target.closest('[data-salva]');if(!b)return;const fid=$('ficha').dataset.fid,inp=$('k-'+fid+'-'+b.dataset.salva),kg=parseFloat(inp.value);
   if(isNaN(kg)){inp.focus();return}
   const id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
